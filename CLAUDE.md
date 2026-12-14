@@ -115,3 +115,10 @@ Non-obvious results, worth knowing before touching `package.json` again:
   (W-D-L) and last-5 form, derived client-side in `src/lib/results.ts` from the
   division's matches (level on games → more points wins; level on both = draw).
   Design details: `app/docs/design.md`.
+- Playoff placeholders (Dec 2026): the sheet lists bracket fixtures before the
+  teams are known (`wsf1 v wsf2` final, `lsf1 v lsf2` 3rd place, also `wqf3`,
+  `TBD`). `isPlaceholderTeam` in `convex/lib/aggregate.ts` keeps those names
+  out of `teams`/standings unless a result was recorded under one; fixtures
+  stay in `upcoming`. Extend the regex if the sheet adopts a new style. Open
+  question: once real names fill the bracket, playoff results count as
+  ordinary league matches in the standings.

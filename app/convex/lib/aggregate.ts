@@ -69,6 +69,15 @@ interface Aggregate {
 
 const matchBase = (row: ResultRow) => `${row.date}|${row.team1}|${row.team2}`;
 
+// Playoff bracket slots the organisers put in the sheet before the teams are
+// known: wsf1/wsf2 = winner of semi-final 1/2 (the final), lsf1/lsf2 = the
+// semi-final losers (3rd place), wqf1… for quarter-finals, plus TBD/TBC.
+// They are not teams, so they stay out of `teams` and the standings; their
+// fixtures still appear in `upcoming`. Extend this when the sheet uses a new
+// placeholder style.
+export const isPlaceholderTeam = (name: string): boolean =>
+  /^(?:[wl](?:qf|sf)\d+|tb[cd])$/i.test(name.trim());
+
 export const buildLeagueData = (input: {
   season: string;
   importedAt: number;
@@ -106,7 +115,15 @@ export const buildLeagueData = (input: {
       teamName(row.team1);
       teamName(row.team2);
     }
-    const teams = [...canonical.values()].sort((a, b) => a.localeCompare(b, 'en'));
+    // Placeholders are dropped unless a result was recorded under the name,
+    // so a score is never silently lost from the table.
+    const playedKeys = new Set(
+      rows.filter((r) => r.scores).flatMap((r) => [r.team1.toLowerCase(), r.team2.toLowerCase()]),
+    );
+    const teams = [...canonical.entries()]
+      .filter(([key, name]) => !isPlaceholderTeam(name) || playedKeys.has(key))
+      .map(([, name]) => name)
+      .sort((a, b) => a.localeCompare(b, 'en'));
 
     const aggregates = new Map<string, Aggregate>();
     for (const team of teams) {

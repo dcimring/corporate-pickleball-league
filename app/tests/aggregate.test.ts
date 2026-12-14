@@ -89,6 +89,48 @@ describe('buildLeagueData (hand-computed fixture)', () => {
     expect(tied.leaderboard['Division A'][2]).toEqual({ team: 'Bob', wins: 0, losses: 0, winPct: 0, pointsFor: 0, pointsAgainst: 0 });
   });
 
+  it('leaves playoff placeholders (wsf1, lsf2, TBD) out of teams and standings but keeps their fixtures', () => {
+    const playoffs = buildLeagueData({
+      season: 'T',
+      importedAt: 0,
+      rows: [
+        row('CPL', 'Kings', 'Queens', '2026-01-01', [5, 4, 80, 79]),
+        row('CPL', 'Jacks', 'Kings', '2026-01-08'),
+        row('CPL', 'wsf1', 'WSF2', '2026-02-01'),
+        row('CPL', 'lsf1', 'lsf2', '2026-02-01'),
+        row('CPL', 'Queens', 'wqf3', '2026-02-01'),
+        row('CPL', 'TBD', 'tbc', '2026-02-08'),
+      ],
+    });
+    expect(playoffs.divisions[0].teams).toEqual(['Jacks', 'Kings', 'Queens']);
+    expect(playoffs.leaderboard['Cayman Premier League'].map((e) => e.team)).toEqual(['Kings', 'Queens', 'Jacks']);
+    expect(playoffs.upcoming['Cayman Premier League'].map((u) => `${u.team1} v ${u.team2}`)).toEqual([
+      'Jacks v Kings',
+      'wsf1 v WSF2',
+      'lsf1 v lsf2',
+      'Queens v wqf3',
+      'TBD v tbc',
+    ]);
+  });
+
+  it('keeps a placeholder-looking name that has a recorded result, so no score is dropped', () => {
+    const odd = buildLeagueData({
+      season: 'T',
+      importedAt: 0,
+      rows: [row('A', 'wsf1', 'Amy', '2026-01-01', [4, 2, 60, 50])],
+    });
+    expect(odd.leaderboard['Division A'].map((e) => e.team)).toEqual(['wsf1', 'Amy']);
+  });
+
+  it('does not treat real names that merely start like a placeholder as placeholders', () => {
+    const names = buildLeagueData({
+      season: 'T',
+      importedAt: 0,
+      rows: [row('A', 'WSF Partners', 'Lsf Holdings', '2026-01-01'), row('A', 'TBD Capital', 'Amy', '2026-01-01')],
+    });
+    expect(names.divisions[0].teams).toEqual(['Amy', 'Lsf Holdings', 'TBD Capital', 'WSF Partners']);
+  });
+
   it('breaks ties on win % and points for by fewest points against', () => {
     // Zed and Amy: same win %, same points for; Amy conceded fewer points.
     const tied = buildLeagueData({
