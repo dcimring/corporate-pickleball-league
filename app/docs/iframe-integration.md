@@ -49,9 +49,10 @@ Host sites should listen for this message and adjust the iframe height according
 
 ## Allowed Embedding Origins
 
-The Vercel deployment sends a `Content-Security-Policy` with
+The production site (`https://www.corpleague.xyz/`, on Cloudflare) sends a
+`Content-Security-Policy` with
 `frame-ancestors 'self' https://pickleball.ky https://www.pickleball.ky`
-(see `app/vercel.json`). Browsers refuse to render the app inside an iframe on any
+(see `app/public/_headers`). Browsers refuse to render the app inside an iframe on any
 other origin. To embed it on a new host site, add that origin to the
 `frame-ancestors` list and redeploy. Local test pages (`test_inside_iframe.html`)
 work against `npm run dev` because the dev server does not send the header.

@@ -1,6 +1,6 @@
 # 🏓 Corporate Pickleball League
 
-Standings and match results for the Cayman Corporate Pickleball League. A React + Convex site deployed on Vercel and embedded as an iframe at [pickleball.ky/corporate-league](https://pickleball.ky/corporate-league/).
+Standings and match results for the Cayman Corporate Pickleball League. A React + Convex site hosted on Cloudflare Workers (www.corpleague.xyz) and embedded as an iframe at [pickleball.ky/corporate-league](https://pickleball.ky/corporate-league/).
 
 ## ✨ Key Features
 
@@ -98,8 +98,7 @@ Ensure your iframe has the ID `pickleball-iframe` and the `allow="web-share"` at
 
 ## 🚢 Deployment
 
--   Hosted on Vercel (project `corporate-pickleball-league`, root directory `app/`). There is no staging branch: **every push to `main` is a production deploy.**
--   The build command in `app/vercel.json` runs `npx convex deploy` first when `CONVEX_DEPLOY_KEY` is present (Production environment only, scoped to `deployment:deploy`), so backend and frontend ship together. Preview builds compile the frontend only against the Preview `VITE_CONVEX_URL`.
+-   Hosted on Cloudflare Workers (static assets, `app/wrangler.jsonc`) at `www.corpleague.xyz`. Deploys are manual from `app/`: `npm run deploy` ships Convex functions and the site together; `npm run deploy:web` ships the site only. Pushing to GitHub does not deploy. See `app/docs/cloudflare-hosting.md`.
 
 ## 📄 Documentation
 

@@ -1,8 +1,8 @@
 # Corporate Pickleball League — Claude context
 
 React 19 + Vite + Tailwind v4 + Convex site for the Cayman Corporate Pickleball
-League (leaderboard + match results). Deployed on Vercel; also embedded as an
-iframe at pickleball.ky/corporate-league (iframe mode hides outer branding —
+League (leaderboard + match results). Hosted on Cloudflare Workers at
+www.corpleague.xyz; embedded as an iframe at pickleball.ky/corporate-league/leaderboard (iframe mode hides outer branding —
 see `app/docs/iframe-integration.md`).
 
 ## Run / build
@@ -34,27 +34,24 @@ see `app/docs/iframe-integration.md`).
 - Season rollover = change the `SEASON` Script Property in the Apps Script.
   The safety gate/diff compare within a season; the header shows
   `data.season` (`SEASON_LABEL` in `lib/config.ts` is only the pre-data fallback).
-- Vercel build command (in `app/vercel.json`) runs `npx convex deploy` when
-  `CONVEX_DEPLOY_KEY` is set (Production env only); previews use a plain
-  `VITE_CONVEX_URL`.
 
-## Cloudflare migration (in progress, Dec 2026)
+## Hosting & deploys (Cloudflare since Dec 2026)
 
-Moving hosting from Vercel to Cloudflare Workers static assets
-(`app/wrangler.jsonc`, `app/public/_headers`). Vercel is still production and
-still deploys Convex; the Cloudflare copy at
-`corporate-league.odd-fog-93e2.workers.dev` is deployed by hand
-(`npm run cf:deploy` after a build with the prod `VITE_CONVEX_URL`). Keep
-`_headers` and `vercel.json` headers in sync until cutover. Steps and gotchas:
-`app/docs/cloudflare-hosting.md`.
+- Static-assets Worker `corporate-league` (`app/wrangler.jsonc`, headers in
+  `app/public/_headers`) with Custom Domains `www.corpleague.xyz` (the embed
+  URL) and `corpleague.xyz`. Vercel no longer serves traffic.
+- **Deploys are manual and only when Daniel asks.** There's no GitHub/CI
+  deploy. `npm run deploy` (in `app/`) does Convex + site; `npm run deploy:web`
+  does the site only. Never run a bare `wrangler deploy`: it uploads whatever
+  is in `dist/`, possibly a dev build. Details, rollback and leftover Vercel
+  cleanup: `app/docs/cloudflare-hosting.md`.
 
 ## Current state (Sep 2026)
 
 - Work directly on `main` (the `staging` branch was retired Sep 2026). Pushing
-  to `main` triggers the Vercel Production build, which also deploys Convex
-  functions via `CONVEX_DEPLOY_KEY` (scoped to `deployment:deploy`) — no
-  manual `npx convex deploy` needed. Check the Vercel build log for
-  "Deployed Convex functions" if a backend change doesn't appear live.
+  does not deploy anything to Cloudflare. Until the Vercel project is disconnected from Git,
+  a push to `main` still makes Vercel run `npx convex deploy` (see
+  `app/docs/cloudflare-hosting.md`).
 - A full site-review round is done (commits `29256f9`, `2045715`): caching
   headers fixed, a11y (team names are real buttons, aria on sort headers),
   AA-contrast tokens, fonts via `<link>`, shared `useActiveDivision` hook /
@@ -77,7 +74,7 @@ Vite 8 + `@vitejs/plugin-react` 6, ESLint 10 + `@eslint/js` 10 + `globals` 17
 Non-obvious results, worth knowing before touching `package.json` again:
 
 - **TypeScript is a dual install.** `tsc` (used by `npm run build` and by
-  `npx convex deploy`'s typecheck on Vercel) is TypeScript 7's native compiler,
+  `npx convex deploy`'s typecheck) is TypeScript 7's native compiler,
   installed under the `@typescript/native` alias; the `typescript` package name
   resolves to `@typescript/typescript6` because TS 7.0 ships no compiler API
   and typescript-eslint needs the TS 6 one (`tsc6` is the TS 6 binary). The
@@ -94,7 +91,7 @@ Non-obvious results, worth knowing before touching `package.json` again:
 - `vite.config.ts` uses `import.meta.dirname`; Vite 8 warns that `__dirname`
   won't work under the upcoming native config loader.
 - `@types/node` stays on 24: `npm outdated` shows 22 as "latest" from a
-  dist-tag quirk, and Vercel builds on Node 24 (local is 22).
+  dist-tag quirk; local Node is 22.
 
 ## Non-obvious constraints
 

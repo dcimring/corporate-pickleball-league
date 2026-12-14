@@ -9,8 +9,13 @@
     // Unknown paths (client-side routes) get index.html with 200, like the Vercel rewrite.
     "not_found_handling": "single-page-application"
   },
-  // Served at https://corporate-league.<account-subdomain>.workers.dev until the
-  // custom domain is attached.
+  // Production hostnames (zone corpleague.xyz, same account). The pickleball.ky
+  // embed iframes https://www.corpleague.xyz/.
+  "routes": [
+    { "pattern": "www.corpleague.xyz", "custom_domain": true },
+    { "pattern": "corpleague.xyz", "custom_domain": true }
+  ],
+  // Also kept at https://corporate-league.odd-fog-93e2.workers.dev (noindex).
   "workers_dev": true,
   "preview_urls": false
 }

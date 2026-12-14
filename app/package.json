@@ -12,7 +12,8 @@
     "convex:dev": "convex dev",
     "backup": "convex export --prod --path ../backups/convex_$(date +%Y%m%d_%H%M%S).zip",
     "cf:preview": "wrangler dev",
-    "cf:deploy": "wrangler deploy"
+    "deploy": "convex deploy --cmd \"npm run build\" --cmd-url-env-var-name VITE_CONVEX_URL && wrangler deploy",
+    "deploy:web": "VITE_CONVEX_URL=https://dutiful-clam-721.convex.cloud npm run build && wrangler deploy"
   },
   "dependencies": {
     "clsx": "^2.1.1",
