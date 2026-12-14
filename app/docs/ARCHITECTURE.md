@@ -72,7 +72,7 @@ The "W-L" column shows *games* won and lost, not match record — a known ambigu
 Service workers were removed in March 2026 (`service-worker-removal-plan.md`). Clients detect a new build by fetching `version.json` on load and on tab resume, throttled to once per two minutes (`update-frequency-strategy.md`). `index.html` and `version.json` are served with `no-store`; hashed assets are immutable.
 
 ## Deployment
-Vercel, project `corporate-pickleball-league`, root directory `app/`. Every push to `main` is a production deploy; the build command runs `npx convex deploy` first when `CONVEX_DEPLOY_KEY` is set (Production only), so the backend and frontend ship together. There is no staging branch.
+Cloudflare Workers static assets (Worker `corporate-league`, `app/wrangler.jsonc`), custom domains `www.corpleague.xyz` and `corpleague.xyz`. Deploys are manual and run from `app/` only when Daniel asks: `npm run deploy` ships the Convex backend and the site together, `npm run deploy:web` the site only. Pushing to GitHub does not deploy anything. There is no staging branch. See `cloudflare-hosting.md`.
 
 ## Tech Stack
 - **Framework**: React 19, React Router 7, TypeScript

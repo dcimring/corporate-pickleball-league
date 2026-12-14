@@ -36,8 +36,8 @@ Backend is Convex: every emailed results CSV is stored as one `imports` document
 - Lint: `npm run lint`
 
 ## Branching & Deploy
-- Work directly on `main`; there is no staging branch. Every push to `main` is a production deploy on Vercel.
-- The Vercel build runs `npx convex deploy` first (via `CONVEX_DEPLOY_KEY` in the Production env), so backend and frontend ship together.
+- Work directly on `main`; there is no staging branch.
+- Hosting is Cloudflare Workers (`app/wrangler.jsonc`, www.corpleague.xyz). Deploys are manual and run from `app/` only when Daniel asks: `npm run deploy` ships the Convex backend and the site together, `npm run deploy:web` the site only. Pushing to GitHub does not deploy anything.
 
 ## Style
 - **Aesthetic:** "Editorial Athlete" — high-contrast sports-editorial UI on a pure-white ground (keep it white; no tints or gradients, so the iframe blends into pickleball.ky). Full spec: `app/docs/design.md`.

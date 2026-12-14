@@ -1,4 +1,4 @@
-# Cloudflare static-asset headers (mirrors the "headers" block in vercel.json).
+# Cloudflare static-asset headers (carried over from the old Vercel config).
 # Every matching rule applies, in order; a repeated header is comma-joined, so
 # narrower rules detach Cache-Control ("! Cache-Control") before setting it.
 

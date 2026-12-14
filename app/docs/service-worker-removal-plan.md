@@ -46,9 +46,9 @@ The `UpdateBanner.tsx` currently relies on `vite-plugin-pwa` hooks.
     4.  If they differ, show the "New Version Available" banner.
 *   **Result:** Updates are detected via a standard, easily debuggable network request.
 
-## Phase 4: Server-Side Cache Control (Vercel)
+## Phase 4: Server-Side Cache Control
 Without a Service Worker to manage the cache, we must ensure the browser doesn't cache the version manifest or the main entry point too aggressively.
-*   **Action:** Ensure `app/vercel.json` maintains strict `Cache-Control` headers:
+*   **Action:** Ensure the host's headers (now `app/public/_headers` on Cloudflare; originally `vercel.json`) keep strict `Cache-Control` headers:
     *   `/version.json`: `no-cache, no-store, must-revalidate` (Always fresh).
     *   `/index.html`: `no-cache, no-store, must-revalidate` (Check server on every refresh).
 *   **Result:** Users will always receive the latest `index.html` and version manifest from the server.

@@ -14,8 +14,8 @@ The **Corporate Pickleball League** is a responsive web application that shows l
 -   **Tests:** Vitest (`app/tests/`)
 
 ## Development Workflow Rules
-- Work directly on the `main` branch; there is no `staging` branch. Every push to `main` is a production deploy.
-- Pushing to `main` triggers the Vercel Production build, which also deploys the Convex backend (`app/convex/`) via `CONVEX_DEPLOY_KEY`.
+- Work directly on the `main` branch; there is no `staging` branch.
+- Hosting is Cloudflare Workers (`app/wrangler.jsonc`, www.corpleague.xyz). Deploys are manual and run from `app/` only when Daniel asks: `npm run deploy` ships the Convex backend and the site together, `npm run deploy:web` the site only. Pushing to GitHub does not deploy anything.
 - Never put test files under `app/convex/` — every file there is bundled as a Convex function. Tests live in `app/tests/`.
 - `app/convex/_generated/` is committed; `npx convex dev` regenerates it.
 - `npm run build` regenerates `app/public/version.json`; do not commit that churn.

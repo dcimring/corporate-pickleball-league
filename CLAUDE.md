@@ -43,15 +43,14 @@ see `app/docs/iframe-integration.md`).
 - **Deploys are manual and only when Daniel asks.** There's no GitHub/CI
   deploy. `npm run deploy` (in `app/`) does Convex + site; `npm run deploy:web`
   does the site only. Never run a bare `wrangler deploy`: it uploads whatever
-  is in `dist/`, possibly a dev build. Details, rollback and leftover Vercel
-  cleanup: `app/docs/cloudflare-hosting.md`.
+  is in `dist/`, possibly a dev build. Details and rollback:
+  `app/docs/cloudflare-hosting.md`.
 
 ## Current state (Sep 2026)
 
 - Work directly on `main` (the `staging` branch was retired Sep 2026). Pushing
-  does not deploy anything to Cloudflare. Until the Vercel project is disconnected from Git,
-  a push to `main` still makes Vercel run `npx convex deploy` (see
-  `app/docs/cloudflare-hosting.md`).
+  deploys nothing (Vercel was disconnected from Git in Dec 2026; there is no
+  CI deploy).
 - A full site-review round is done (commits `29256f9`, `2045715`): caching
   headers fixed, a11y (team names are real buttons, aria on sort headers),
   AA-contrast tokens, fonts via `<link>`, shared `useActiveDivision` hook /

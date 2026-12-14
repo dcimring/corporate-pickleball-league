@@ -47,16 +47,13 @@ npm run deploy:web   # site only, built against prod Convex
   `www`). Add a Cloudflare Redirect Rule if the redirect is wanted back.
 - Right after a deploy, a new asset can briefly 404. Reload and it resolves.
 
-## Leftover Vercel bits
+## Vercel (retired Dec 2026)
 
-The Vercel project `corporate-pickleball-league` is still connected to GitHub.
-Every push to `main` still builds there, and because `CONVEX_DEPLOY_KEY` is set
-in its Production env, that build **also deploys Convex**. Disconnect its Git
-integration or delete the project. Then delete `app/vercel.json` and the
-Vercel notes in `README.md`.
-
-To roll back to Vercel, remove the two Custom Domains from the Worker and
-recreate these DNS-only CNAMEs in the `corpleague.xyz` zone:
+The Vercel project `corporate-pickleball-league` is disconnected from GitHub
+and `app/vercel.json` has been deleted (last version: `git show e5c1c32:app/vercel.json`).
+To roll back to Vercel: restore that file, deploy from the Vercel side, remove
+the two Custom Domains from the Worker, and recreate these DNS-only CNAMEs in
+the `corpleague.xyz` zone:
 
 - `www` → `cname.vercel-dns-017.com`
 - `@` → `228ac669e7600c20.vercel-dns-017.com`

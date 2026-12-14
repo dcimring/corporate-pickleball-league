@@ -30,4 +30,4 @@ The check is performed in the following scenarios:
 ## Configuration Details
 - **Primary Signal**: `version.json` fetch.
 - **Local Dev**: In development mode, `version.json` is set to `"version": "DEV"` to suppress the update banner.
-- **Server Headers**: `vercel.json` is configured to serve `index.html` and `version.json` with `no-cache, no-store, must-revalidate`.
+- **Server Headers**: `app/public/_headers` (Cloudflare) serves `index.html` and `version.json` with `no-cache, no-store, must-revalidate`.

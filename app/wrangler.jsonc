@@ -1,12 +1,12 @@
 // Cloudflare Workers (static assets only — no Worker script).
-// Build first (`npm run build`), then `npm run cf:deploy`. See docs/cloudflare-hosting.md.
+// Deploy with `npm run deploy` (Convex + site) or `npm run deploy:web` (site only). See docs/cloudflare-hosting.md.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "corporate-league",
   "compatibility_date": "2026-12-14",
   "assets": {
     "directory": "./dist/",
-    // Unknown paths (client-side routes) get index.html with 200, like the Vercel rewrite.
+    // Unknown paths (client-side routes) get index.html with 200.
     "not_found_handling": "single-page-application"
   },
   // Production hostnames (zone corpleague.xyz, same account). The pickleball.ky
