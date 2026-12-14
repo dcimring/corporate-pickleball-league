@@ -1,0 +1,26 @@
+# Cloudflare static-asset headers (mirrors the "headers" block in vercel.json).
+# Every matching rule applies, in order; a repeated header is comma-joined, so
+# narrower rules detach Cache-Control ("! Cache-Control") before setting it.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data: https://*.convex.cloud wss://*.convex.cloud https://fonts.googleapis.com https://fonts.gstatic.com; frame-ancestors 'self' https://pickleball.ky https://www.pickleball.ky; base-uri 'self'; form-action 'self'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/og-image.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+# Keep the temporary workers.dev URL out of search results.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

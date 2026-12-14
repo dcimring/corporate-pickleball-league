@@ -23,3 +23,7 @@ version.json
 *.njsproj
 *.sln
 *.sw?
+
+# Cloudflare / wrangler
+.wrangler/
+.dev.vars*

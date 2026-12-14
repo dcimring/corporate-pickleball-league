@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "convex:dev": "convex dev",
-    "backup": "convex export --prod --path ../backups/convex_$(date +%Y%m%d_%H%M%S).zip"
+    "backup": "convex export --prod --path ../backups/convex_$(date +%Y%m%d_%H%M%S).zip",
+    "cf:preview": "wrangler dev",
+    "cf:deploy": "wrangler deploy"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -41,6 +43,7 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.46.4",
     "vite": "^8.3.0",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "wrangler": "^4.172.1"
   }
 }

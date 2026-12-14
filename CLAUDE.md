@@ -38,6 +38,16 @@ see `app/docs/iframe-integration.md`).
   `CONVEX_DEPLOY_KEY` is set (Production env only); previews use a plain
   `VITE_CONVEX_URL`.
 
+## Cloudflare migration (in progress, Dec 2026)
+
+Moving hosting from Vercel to Cloudflare Workers static assets
+(`app/wrangler.jsonc`, `app/public/_headers`). Vercel is still production and
+still deploys Convex; the Cloudflare copy at
+`corporate-league.odd-fog-93e2.workers.dev` is deployed by hand
+(`npm run cf:deploy` after a build with the prod `VITE_CONVEX_URL`). Keep
+`_headers` and `vercel.json` headers in sync until cutover. Steps and gotchas:
+`app/docs/cloudflare-hosting.md`.
+
 ## Current state (Sep 2026)
 
 - Work directly on `main` (the `staging` branch was retired Sep 2026). Pushing
